@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "$schema": "schemas/das-standard/suite_version_closure.schema.json",
+  "standardVersion": "1.5.0-beta.1",
+  "standardManifestVersion": "1.5.0-beta.1",
+  "suiteVersion": "1.2.0-beta.1",
+  "factoryVersion": "1.2.0-beta.1",
+  "verifyRuntimeVersion": "1.2.0-beta.1",
+  "closureUpdatedAt": "2026-10-27T04:15:43Z",
+  "suiteLockRef": {
+    "kind": "file",
+    "uri": "suite_lock.json",
+    "pinType": "manifest",
+    "pinValue": "suite_lock.json",
+    "floating": false
+  },
+  "lockRefs": {
+    "suiteToolingLock": {
+      "kind": "file",
+      "uri": "suite.tooling_lock.json",
+      "pinType": "manifest",
+      "pinValue": "suite.tooling_lock.json",
+      "floating": false
+    }
+  },
+  "refs": {
+    "standard": {
+      "kind": "git",
+      "uri": "https://github.com/AzzCraft/das-standard.git",
+      "pinType": "commit",
+      "pinValue": "5529ebaa286017950b76ddda5c82ec695979818a",
+      "floating": false,
+      "notes": "Exact merged public source; no tag or joint qualification implied."
+    },
+    "suite": {
+      "kind": "custom",
+      "uri": "public-component://das-suite",
+      "pinType": "version",
+      "pinValue": "1.2.0-beta.1",
+      "floating": false,
+      "notes": "The external release manifest binds the final public Git commit."
+    },
+    "factory": {
+      "kind": "git",
+      "uri": "https://github.com/AzzCraft/dasops.git",
+      "pinType": "commit",
+      "pinValue": "ae8b9cece5f2115a81b4515141c696ce14ae9d7d",
+      "floating": false,
+      "notes": "Exact merged public source; no tag or joint qualification implied."
+    },
+    "verifyRuntime": {
+      "kind": "git",
+      "uri": "https://github.com/AzzCraft/cadence-oss.git",
+      "pinType": "commit",
+      "pinValue": "17c71092eeedb68cdc377dfc6d1f262e2e4e99fd",
+      "floating": false,
+      "notes": "Exact merged public source; no tag or joint qualification implied."
+    }
+  },
+  "closureProfiles": {
+    "oss-only": {
+      "description": "Open-source core",
+      "requiredModules": [
+        "das-standard",
+        "dasops",
+        "cadence-oss"
+      ],
+      "optionalModules": []
+    }
+  }
+}

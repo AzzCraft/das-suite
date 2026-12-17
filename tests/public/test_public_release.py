@@ -18,13 +18,23 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "5529ebaa286017950b76ddda5c82ec695979818a",
-    "dasops": "ae8b9cece5f2115a81b4515141c696ce14ae9d7d",
-    "cadence-oss": "17c71092eeedb68cdc377dfc6d1f262e2e4e99fd",
+    "das-standard": "2fd76f4e5249fabda18d1090021f8bb9d835a103",
+    "dasops": "75edac20c7ab831dbd9a8939c41d052c99b8e926",
+    "cadence-oss": "94c6dbd1fbaa3f936075368f33da5649e1e7d023",
 }
 
 
 class PublicReleaseTests(unittest.TestCase):
+    def test_beta1_lock_identities_remain_frozen(self) -> None:
+        pins = {
+            "suite_lock.json": "3feebb72fb55a613184bdb6943eca665be210ba4b055ec7ad47a47ec116b0f11",
+            "suite_version_closure.json": "c72823c0a18c77576a618c85c44ebad7f0db2eff36d958bdc4afb3c7f890503e",
+            "suite.tooling_lock.json": "506bec4ff0a956eff9e2b65e5413259670e67616143f489f45939df4a4f58f3b",
+        }
+        for name, expected in pins.items():
+            payload = (ROOT / "tests/public/fixtures/v1.2.0-beta.1" / name).read_bytes()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), expected)
+
     def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT)
@@ -129,6 +139,10 @@ class PublicReleaseTests(unittest.TestCase):
             self.assertEqual(report["issues"], [])
             self.assertEqual(len(report["modules"]), 3)
             self.assertTrue(all(item["state"] == "missing" for item in report["modules"]))
+            self.assertTrue(all(item["expectedPinValue"] == SELECTED_PUBLIC_SOURCE_COMMITS[item["id"]]
+                                for item in report["modules"]))
+
+            self.assertTrue(generate_report(root, enforce_workspace=True)["issues"])
 
     def test_duplicate_module_ids_stop_closure_and_sync(self) -> None:
         from unittest.mock import patch
@@ -242,7 +256,7 @@ class VersionSemanticsTests(unittest.TestCase):
             root=Path(temp)
             for name in ("VERSION","pyproject.toml","dassuite/__init__.py","suite_version_closure.json","suite.tooling_lock.json"):
                 path=root/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,path)
-            (root/"dassuite/__init__.py").write_text('__version__ = "1.2.0b2"\n')
+            (root/"dassuite/__init__.py").write_text('__version__ = "1.2.0b99"\n')
             self.assertTrue(validate_version_semantics(root))
 
 
@@ -367,6 +381,22 @@ class SyncBoundaryTests(unittest.TestCase):
         self.assertEqual(index.read_bytes(), b"corrupt index")
         index.write_bytes(original)
         self.assertTrue(self.sync()[0])
+
+    def test_missing_origin_is_local_state_not_observation_failure(self):
+        from dassuite.closure import build_status_payload
+        self.assertTrue(self.sync()[0])
+        dest = self.root / "src/das-standard"
+        before = self.git(dest, "rev-parse", "HEAD")
+        self.git(dest, "remote", "remove", "origin")
+        self.assertEqual(build_status_payload(self.root)[0]["state"], "present_local_override")
+        self.assertFalse(self.sync()[0])
+        self.assertEqual(self.git(dest, "rev-parse", "HEAD"), before)
+        self.assertEqual(self.git(dest, "remote"), "")
+        lock_path = self.root / "suite_lock.json"
+        lock = json.loads(lock_path.read_text())
+        lock["modules"]["das-standard"]["lockedRef"]["uri"] = dest.as_uri()
+        lock_path.write_text(json.dumps(lock))
+        self.assertEqual(build_status_payload(self.root)[0]["state"], "present_locked_match")
 
     def test_parent_markers_do_not_select_siblings_or_parent_identity(self):
         from dassuite.closure import build_status_payload

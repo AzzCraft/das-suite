@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0-beta.2 — 2026-12-17
+
+- Pin the public Beta2 commits for Standard, DASOps and Cadence OSS.
+- Require actual locked sources and report Game as material carried by Standard.
+
+
 ## 1.1.0 - 2026-07-20
 
 - Advanced the Cadence OSS verification-runtime lock to the final public

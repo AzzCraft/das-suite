@@ -5,7 +5,7 @@ DAS Suite is the exact locked closure manager for `das-standard`, `dasops`, and
 repositories; it contains no GUI, private tiers, product scaffolding, or
 unlocked branch-tip synchronization.
 
-Install and verify:
+Install the CLI in a virtual environment outside the checkout and verify the Suite.
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -15,30 +15,27 @@ bash scripts/verify --full
 
 Inspect the closure with `dassuite closure check`, `dassuite status`, and
 `dassuite report`. `dassuite sync` is locked by default and checks out the
-exact public commits named in `suite_lock.json`; a dirty or wrong-remote module
+exact selected commits named in `suite_lock.json`; a dirty or wrong-source module
 fails instead of being silently rewritten.
 
-The three released closure artifacts are `suite_lock.json`,
+The three closure artifacts are `suite_lock.json`,
 `suite_version_closure.json`, and `suite.tooling_lock.json`. Use
 `bash scripts/verify --workspace` only when the three synced component
 repositories are expected to match those pins.
 
-## Standard 1.5 scaffold candidate
+## Standard 1.5 Beta2
 
-The 1.2.0-beta.1 source candidate selects Standard 1.5 and independent
-DASOps/Cadence tool versions through exact source commits. The CLI package and
-complete Suite workspace are separate inputs. Run `dassuite sync --repo-root
-/path/to/suite`, then `dassuite report --workspace --repo-root /path/to/suite
---json`. Managed clones live under `src/`; a failed module sync stops the
-operation and does not imply cross-repository rollback.
+Suite `1.2.0-beta.2` (Python `1.2.0b2`) pins Standard `1.5.0-beta.2` and
+DASOps and Cadence OSS `1.2.0-beta.2`. Standard includes the Game material.
+Run these commands from the Suite checkout to fetch and verify all three repositories.
 
-Invoke DASOps from the selected factory to create projects; Suite does not
-provide a second scaffolder. Creation needs the matching Cadence dual-lock
-reader and `scaffold-v15` metadata selection. Candidate source pins are updated
-when the reviewed component commits are prepared. Source preparation does not
-assert a published tag, installed runtime, or full project qualification.
+```bash
+dassuite sync --repo-root "$PWD"
+dassuite report --workspace --repo-root "$PWD" --json
+bash scripts/verify --workspace
+```
 
-Suite validates its own version views in standalone mode. Workspace reporting
-also compares actual component VERSION files and the Standard schema source.
-SemVer `1.2.0-beta.1` and Python `1.2.0b1` represent the same release; beta.2
-and the final release remain distinct.
+Each clone lives under `src/`. A failed sync stops at the affected module.
+Check the report before retrying. The workspace check compares the actual
+commits, component versions and Standard schemas. To create projects, use
+the selected DASOps factory with Cadence and the `scaffold-v15` metadata.
