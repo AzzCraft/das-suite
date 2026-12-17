@@ -1,0 +1,52 @@
+{
+  "$schema": "https://das-standard.dev/schemas/tooling_lock.schema.json",
+  "schemaVersion": "1.0.0",
+  "standardManifestVersion": "1.5.0-beta.1",
+  "sourceOfTruth": {
+    "kind": "custom",
+    "uri": "public-component://das-suite",
+    "pinType": "version",
+    "pinValue": "1.2.0-beta.1",
+    "floating": false,
+    "notes": "The external release manifest binds the final public Git commit."
+  },
+  "verifyRuntime": {
+    "kind": "git",
+    "uri": "https://github.com/AzzCraft/cadence-oss.git",
+    "pinType": "commit",
+    "pinValue": "17c71092eeedb68cdc377dfc6d1f262e2e4e99fd",
+    "floating": false,
+    "notes": "Exact merged public source; no tag or joint qualification implied."
+  },
+  "suiteVersionClosureRef": {
+    "kind": "file",
+    "uri": "suite_version_closure.json",
+    "pinType": "manifest",
+    "pinValue": "suite_version_closure.json",
+    "floating": false
+  },
+  "suiteLockRef": {
+    "kind": "file",
+    "uri": "suite_lock.json",
+    "pinType": "manifest",
+    "pinValue": "suite_lock.json",
+    "floating": false
+  },
+  "toolchain": [
+    {
+      "name": "python3",
+      "version": "3.10.12",
+      "manager": "system"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "manager": "pip"
+    },
+    {
+      "name": "git",
+      "version": "2.30",
+      "manager": "system"
+    }
+  ]
+}

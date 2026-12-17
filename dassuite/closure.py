@@ -664,7 +664,13 @@ def build_status_payload(suite_root: Path, *, lock_modules: dict[str, Any] | Non
             payload.append(item)
             continue
         observations = {}
-        for name, args in (("currentHead", ["rev-parse", "HEAD"]), ("currentRemote", ["remote", "get-url", "origin"]), ("dirty", ["status", "--porcelain"])):
+        for name, args in (("currentHead", ["rev-parse", "HEAD"]), ("remotes", ["remote"]), ("currentRemote", ["remote", "get-url", "origin"]), ("dirty", ["status", "--porcelain"])):
+            # An absent origin is observable local state, not a Git failure.
+            # Remote selections still fail identity matching below; explicitly
+            # selected local Git sources do not require an origin.
+            if name == "currentRemote" and "origin" not in observations["remotes"].splitlines():
+                observations[name] = ""
+                continue
             rc, out = run(["git", *args], cwd=path)
             if rc:
                 item.update(state="observation_error", error=f"{module.id}: git {' '.join(args)} failed ({rc}): {out}")
