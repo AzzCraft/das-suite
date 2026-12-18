@@ -2,8 +2,8 @@
   "$schema": "https://das-standard.dev/schemas/suite_lock.schema.json",
   "schemaVersion": "1.0.0",
   "suiteId": "das-suite",
-  "suiteVersion": "1.2.2-beta.2",
-  "standardManifestVersion": "1.5.0-beta.2",
+  "suiteVersion": "1.2.3-beta.2",
+  "standardManifestVersion": "1.5.0-beta.3",
   "syncMode": "locked",
   "allowCloneTip": false,
   "defaultOverridePolicy": "forbidden",
@@ -14,9 +14,9 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/das-standard.git",
         "pinType": "commit",
-        "pinValue": "2fd76f4e5249fabda18d1090021f8bb9d835a103",
+        "pinValue": "3106705b7df1e970f1cdb0b61d90a8b4c343d67b",
         "floating": false,
-        "notes": "Exact public commit selected for Beta2."
+        "notes": "Exact public commit for this correction release."
       },
       "required": true,
       "overridePolicy": "forbidden",
@@ -30,9 +30,9 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/dasops.git",
         "pinType": "commit",
-        "pinValue": "f3a23ef39acc781544c8f8238949f9c40fcb8c16",
+        "pinValue": "41174a40810c2bc7805fc355ba15d17f46c2e0b9",
         "floating": false,
-        "notes": "Exact public commit selected for Beta2."
+        "notes": "Exact public commit for this correction release."
       },
       "required": true,
       "overridePolicy": "forbidden",
@@ -49,9 +49,9 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/cadence-oss.git",
         "pinType": "commit",
-        "pinValue": "94c6dbd1fbaa3f936075368f33da5649e1e7d023",
+        "pinValue": "50b90e0b504d72a7a0745458ceb900e2c2a688cd",
         "floating": false,
-        "notes": "Exact public commit selected for Beta2."
+        "notes": "Exact public commit for this correction release."
       },
       "required": true,
       "overridePolicy": "forbidden",
