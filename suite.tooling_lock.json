@@ -6,7 +6,7 @@
     "kind": "custom",
     "uri": "public-component://das-suite",
     "pinType": "version",
-    "pinValue": "1.2.1-beta.2",
+    "pinValue": "1.2.2-beta.2",
     "floating": false,
     "notes": "The external release manifest binds the final public Git commit."
   },
