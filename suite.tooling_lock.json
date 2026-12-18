@@ -1,12 +1,12 @@
 {
   "$schema": "https://das-standard.dev/schemas/tooling_lock.schema.json",
   "schemaVersion": "1.0.0",
-  "standardManifestVersion": "1.5.0-beta.3",
+  "standardManifestVersion": "1.5.0-beta.4",
   "sourceOfTruth": {
     "kind": "custom",
     "uri": "public-component://das-suite",
     "pinType": "version",
-    "pinValue": "1.2.3-beta.2",
+    "pinValue": "1.2.4-beta.2",
     "floating": false,
     "notes": "The external release manifest binds the final public Git commit."
   },
@@ -14,7 +14,7 @@
     "kind": "git",
     "uri": "https://github.com/AzzCraft/cadence-oss.git",
     "pinType": "commit",
-    "pinValue": "50b90e0b504d72a7a0745458ceb900e2c2a688cd",
+    "pinValue": "99f0926a7566fb3bab300e529f55ce1229ff91e9",
     "floating": false,
     "notes": "Exact public commit for this correction release."
   },

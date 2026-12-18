@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4-beta.2 — 2026-12-19
+
+- Pin Standard 1.5.0-beta.4, Cadence OSS 1.2.2-beta.2 and DASOps 1.2.4-beta.2 for the updated requirement excerpts.
+
 ## 1.2.3-beta.2 — 2026-12-18
 
 - Pin Standard 1.5.0-beta.3, Cadence OSS 1.2.1-beta.2 and DASOps 1.2.3-beta.2 for the corrected catalog and verification checks.
