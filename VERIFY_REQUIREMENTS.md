@@ -11,7 +11,7 @@ The gate validates the checked-in Standard schemas, catalog/profile/lock
 alignment, public CLI and closure tests, local links, source-boundary terms,
 and generated cache residue. The selected Standard edition and independent
 component versions come from `suite_lock.json` and `suite_version_closure.json`;
-the current candidate selects Standard `1.5.0-beta.4`.
+the current candidate selects Standard `1.5.0-beta.2`.
 
 | Mode | What it establishes |
 |---|---|

@@ -1,6 +1,6 @@
 # DAS Suite user manual
 
-DAS Suite 1.2.4-beta.2 pins DASOps 1.2.4-beta.2, Standard 1.5.0-beta.4 and Cadence OSS 1.2.2-beta.2. Component versions and source commits are independent. A source pin does not assert a published tag or installed runtime.
+DAS Suite 1.2.2-beta.2 pins DASOps 1.2.2-beta.2, Standard 1.5.0-beta.2 and Cadence OSS 1.2.0-beta.2. Component versions and source commits are independent. A source pin does not assert a published tag or installed runtime.
 
 ## Commands
 

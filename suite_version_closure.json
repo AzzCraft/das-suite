@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "$schema": "schemas/das-standard/suite_version_closure.schema.json",
-  "standardVersion": "1.5.0-beta.4",
-  "standardManifestVersion": "1.5.0-beta.4",
-  "suiteVersion": "1.2.4-beta.2",
-  "factoryVersion": "1.2.4-beta.2",
-  "verifyRuntimeVersion": "1.2.2-beta.2",
-  "closureUpdatedAt": "2026-12-18T16:29:55Z",
+  "standardVersion": "1.5.0-beta.2",
+  "standardManifestVersion": "1.5.0-beta.2",
+  "suiteVersion": "1.2.2-beta.2",
+  "factoryVersion": "1.2.2-beta.2",
+  "verifyRuntimeVersion": "1.2.0-beta.2",
+  "closureUpdatedAt": "2026-12-18T11:51:58Z",
   "suiteLockRef": {
     "kind": "file",
     "uri": "suite_lock.json",
@@ -28,15 +28,15 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/das-standard.git",
       "pinType": "commit",
-      "pinValue": "77d6ec016c8c90c9d6f56aeb83982e89c45dd8ba",
+      "pinValue": "2fd76f4e5249fabda18d1090021f8bb9d835a103",
       "floating": false,
-      "notes": "Exact public commit for this correction release."
+      "notes": "Exact public commit selected for Beta2."
     },
     "suite": {
       "kind": "custom",
       "uri": "public-component://das-suite",
       "pinType": "version",
-      "pinValue": "1.2.4-beta.2",
+      "pinValue": "1.2.2-beta.2",
       "floating": false,
       "notes": "The external release manifest binds the final public Git commit."
     },
@@ -44,17 +44,17 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/dasops.git",
       "pinType": "commit",
-      "pinValue": "4209ec5985ef4e26c3c3c064f69569cb4cfc5e7d",
+      "pinValue": "f3a23ef39acc781544c8f8238949f9c40fcb8c16",
       "floating": false,
-      "notes": "Exact public commit for this correction release."
+      "notes": "Exact public commit selected for Beta2."
     },
     "verifyRuntime": {
       "kind": "git",
       "uri": "https://github.com/AzzCraft/cadence-oss.git",
       "pinType": "commit",
-      "pinValue": "99f0926a7566fb3bab300e529f55ce1229ff91e9",
+      "pinValue": "94c6dbd1fbaa3f936075368f33da5649e1e7d023",
       "floating": false,
-      "notes": "Exact public commit for this correction release."
+      "notes": "Exact public commit selected for Beta2."
     }
   },
   "closureProfiles": {
