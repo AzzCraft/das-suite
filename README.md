@@ -5,13 +5,24 @@ DAS Suite is the exact locked closure manager for `das-standard`, `dasops`, and
 repositories; it contains no GUI, private tiers, product scaffolding, or
 unlocked branch-tip synchronization.
 
-Install the CLI in a virtual environment outside the checkout and verify the Suite.
+## Beta2 patch quick start
+
+To create projects with DASOps, clone the [Beta2 patch](https://github.com/AzzCraft/das-suite/releases/tag/v1.2.1-beta.2).
+`dasops create --from-suite` reads the Suite Git commit. A source ZIP or tarball
+lacks that history even when all three components pass the workspace check.
+Start in a virtual environment outside the checkout.
 
 ```bash
+git clone --branch v1.2.1-beta.2 https://github.com/AzzCraft/das-suite.git
+cd das-suite
 python3 -m pip install -r requirements.txt
 python3 -m pip install .
-bash scripts/verify --full
+dassuite sync --repo-root "$PWD"
+dassuite report --workspace --repo-root "$PWD" --json
 ```
+
+Use this clean checkout as `SUITE_ROOT` in the [DASOps installation instructions](https://github.com/AzzCraft/dasops/blob/v1.2.1-beta.2/README.md#1-install).
+Run `bash scripts/verify --full` for the standalone Suite checks.
 
 Inspect the closure with `dassuite closure check`, `dassuite status`, and
 `dassuite report`. `dassuite sync` is locked by default and checks out the
@@ -23,19 +34,7 @@ The three closure artifacts are `suite_lock.json`,
 `bash scripts/verify --workspace` only when the three synced component
 repositories are expected to match those pins.
 
-## Standard 1.5 Beta2
-
-Suite `1.2.0-beta.2` (Python `1.2.0b2`) pins Standard `1.5.0-beta.2` and
-DASOps and Cadence OSS `1.2.0-beta.2`. Standard includes the Game material.
-Run these commands from the Suite checkout to fetch and verify all three repositories.
-
-```bash
-dassuite sync --repo-root "$PWD"
-dassuite report --workspace --repo-root "$PWD" --json
-bash scripts/verify --workspace
-```
-
-Each clone lives under `src/`. A failed sync stops at the affected module.
-Check the report before retrying. The workspace check compares the actual
-commits, component versions and Standard schemas. To create projects, use
-the selected DASOps factory with Cadence and the `scaffold-v15` metadata.
+Suite `1.2.1-beta.2` (Python `1.2.1b2`) pins DASOps `1.2.1-beta.2`,
+Standard `1.5.0-beta.2` and Cadence OSS `1.2.0-beta.2`.
+Standard includes the Game material. The workspace check compares each
+checkout under `src/` with the locked commits, versions and Standard schemas.
