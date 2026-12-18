@@ -3,10 +3,10 @@
   "$schema": "schemas/das-standard/suite_version_closure.schema.json",
   "standardVersion": "1.5.0-beta.2",
   "standardManifestVersion": "1.5.0-beta.2",
-  "suiteVersion": "1.2.1-beta.2",
-  "factoryVersion": "1.2.1-beta.2",
+  "suiteVersion": "1.2.2-beta.2",
+  "factoryVersion": "1.2.2-beta.2",
   "verifyRuntimeVersion": "1.2.0-beta.2",
-  "closureUpdatedAt": "2026-12-18T09:20:32Z",
+  "closureUpdatedAt": "2026-12-18T11:51:58Z",
   "suiteLockRef": {
     "kind": "file",
     "uri": "suite_lock.json",
@@ -36,7 +36,7 @@
       "kind": "custom",
       "uri": "public-component://das-suite",
       "pinType": "version",
-      "pinValue": "1.2.1-beta.2",
+      "pinValue": "1.2.2-beta.2",
       "floating": false,
       "notes": "The external release manifest binds the final public Git commit."
     },
@@ -44,7 +44,7 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/dasops.git",
       "pinType": "commit",
-      "pinValue": "c3f6618228669d36458efff6cbac2849a0e9529d",
+      "pinValue": "f3a23ef39acc781544c8f8238949f9c40fcb8c16",
       "floating": false,
       "notes": "Exact public commit selected for Beta2."
     },

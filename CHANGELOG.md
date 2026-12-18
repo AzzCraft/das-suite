@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2-beta.2 — 2026-12-18
+
+- Pin DASOps 1.2.2-beta.2 to keep nested and commented HTML examples out of verification plans.
+
 ## 1.2.1-beta.2 — 2026-12-18
 
 - Pin the DASOps fix for verification plans in HTML examples.
