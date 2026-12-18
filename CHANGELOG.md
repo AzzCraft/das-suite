@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1-beta.2 — 2026-12-18
+
+- Pin the DASOps fix for verification plans in HTML examples.
+- Keep the original Standard and Cadence OSS commits. Document the Git checkout needed for project creation.
+
 ## 1.2.0-beta.2 — 2026-12-17
 
 - Pin the public Beta2 commits for Standard, DASOps and Cadence OSS.
