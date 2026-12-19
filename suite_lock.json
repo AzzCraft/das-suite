@@ -14,7 +14,7 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/das-standard.git",
         "pinType": "commit",
-        "pinValue": "2fd76f4e5249fabda18d1090021f8bb9d835a103",
+        "pinValue": "40d18bd7738e27d43a7180ca2a26f81222795569",
         "floating": false,
         "notes": "Exact public commit selected for Beta2."
       },
@@ -49,7 +49,7 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/cadence-oss.git",
         "pinType": "commit",
-        "pinValue": "94c6dbd1fbaa3f936075368f33da5649e1e7d023",
+        "pinValue": "bc5a8319842ad425aa5f91613b0a0e8f9b1a8861",
         "floating": false,
         "notes": "Exact public commit selected for Beta2."
       },

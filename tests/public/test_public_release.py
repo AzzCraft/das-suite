@@ -18,9 +18,9 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "2fd76f4e5249fabda18d1090021f8bb9d835a103",
+    "das-standard": "40d18bd7738e27d43a7180ca2a26f81222795569",
     "dasops": "f3a23ef39acc781544c8f8238949f9c40fcb8c16",
-    "cadence-oss": "94c6dbd1fbaa3f936075368f33da5649e1e7d023",
+    "cadence-oss": "bc5a8319842ad425aa5f91613b0a0e8f9b1a8861",
 }
 
 
@@ -73,6 +73,13 @@ class PublicReleaseTests(unittest.TestCase):
             },
             SELECTED_PUBLIC_SOURCE_COMMITS,
         )
+
+    def test_beta2_quick_start_uses_the_source_install_guide(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        quick_start = readme.split("## Beta2 patch quick start", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("https://github.com/AzzCraft/dasops/blob/main/README.md#1-install", quick_start)
+        self.assertNotIn("git clone --branch v1.2.2-beta.2", quick_start)
+        self.assertNotIn("das-suite/releases/tag/v1.2.2-beta.2", quick_start)
 
     def test_three_lock_views_agree(self) -> None:
         lock = json.loads((ROOT / "suite_lock.json").read_text(encoding="utf-8"))

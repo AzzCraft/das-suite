@@ -7,25 +7,22 @@ unlocked branch-tip synchronization.
 
 ## Beta2 patch quick start
 
-To create projects with DASOps, clone the [Beta2 patch](https://github.com/AzzCraft/das-suite/releases/tag/v1.2.2-beta.2).
-`dasops create --from-suite` reads the Suite Git commit. A source ZIP or tarball
-lacks that history even when all three components pass the workspace check.
-For project creation, use Linux with Bash, Git 2.30+ and Python 3.10+.
-Start in a virtual environment outside the checkout. Installing the Cadence
-runtime also requires Go 1.26.9+.
+For a new project, follow the [Beta2 source installation guide](https://github.com/AzzCraft/dasops/blob/main/README.md#1-install).
+It selects a fixed Suite commit with the corrected Standard requirement excerpts
+and matching Cadence runtime sources. The original release tag selects the earlier
+sources. Use a Git checkout because DASOps records its commit when creating a project.
+
+Use Linux with Bash, Git 2.30+ and Python 3.10+. Installing the Cadence runtime
+also requires Go 1.26.9+. Keep the virtual environment outside the checkout.
+
+After installation, check the workspace from the same environment:
 
 ```bash
-git clone --branch v1.2.2-beta.2 https://github.com/AzzCraft/das-suite.git
-cd das-suite
-python3 -m pip install -r requirements.txt
-python3 -m pip install .
-dassuite sync --repo-root "$PWD"
-dassuite report --workspace --repo-root "$PWD" --json
+dassuite report --workspace --repo-root "$SUITE_ROOT" --json
 ```
 
-Use this clean checkout as `SUITE_ROOT` in the [DASOps installation instructions](https://github.com/AzzCraft/dasops/blob/main/README.md#1-install).
-Install DASOps from the sources pinned by this checkout.
-Run `bash scripts/verify --full` for the standalone Suite checks.
+All three modules must report `present_locked_match`. Run
+`bash scripts/verify --full` in the Suite checkout for the standalone checks.
 
 Inspect the closure with `dassuite closure check`, `dassuite status`, and
 `dassuite report`. `dassuite sync` is locked by default and checks out the
