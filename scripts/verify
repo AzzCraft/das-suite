@@ -96,6 +96,14 @@ PY
 
 if [[ "$WORKSPACE" -eq 1 ]]; then
   python3 -m dassuite report --workspace --repo-root "$ROOT" --json >/dev/null
+  for module in das-standard cadence-oss dasops; do
+    readme="$ROOT/src/$module/README.md"
+    if ! grep -Fq 'https://github.com/AzzCraft/dasops/blob/main/README.md#1-install' "$readme" ||
+        grep -Fq 'das-suite/blob/v1.2.2-beta.2/README.md' "$readme"; then
+      echo "src/$module/README.md must direct new Beta2 installations to the current guide" >&2
+      exit 1
+    fi
+  done
 fi
 
 if find "$ROOT" \( -path "$ROOT/.git" -o -path "$ROOT/src" \) -prune -o -type d \( -name '__pycache__' -o -name '.pytest_cache' \) -print | grep -q .; then
