@@ -30,7 +30,7 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/dasops.git",
         "pinType": "commit",
-        "pinValue": "4b462da185defec24ba43223fe3f4ef228eda15c",
+        "pinValue": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
         "floating": false,
         "notes": "Exact public commit selected for Beta2."
       },

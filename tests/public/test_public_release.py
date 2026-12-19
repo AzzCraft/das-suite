@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
     "das-standard": "6d0ef91dec2a4d0ff03eca240ce90482a4fbeac3",
-    "dasops": "4b462da185defec24ba43223fe3f4ef228eda15c",
+    "dasops": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
     "cadence-oss": "6c9fe2dfa2e6e2daa83d9199cf0d7cdf20009705",
 }
 
