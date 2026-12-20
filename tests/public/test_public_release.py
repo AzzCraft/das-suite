@@ -18,9 +18,9 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "466565e3dc5afef2dc340f8db2c6b00c8e7e2fd0",
+    "das-standard": "f3d0d8b472e5b922dc0806f58a7c53867ca0f094",
     "dasops": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
-    "cadence-oss": "ceeeafb92c985a9595ad90f11cd4638291a8deb2",
+    "cadence-oss": "ee205a10c3f23625f138bdf169b7bc48795fdb6a",
 }
 
 
