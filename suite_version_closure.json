@@ -6,7 +6,7 @@
   "suiteVersion": "1.2.2-beta.2",
   "factoryVersion": "1.2.2-beta.2",
   "verifyRuntimeVersion": "1.2.0-beta.2",
-  "closureUpdatedAt": "2026-12-20T07:07:27Z",
+  "closureUpdatedAt": "2026-12-20T10:00:10Z",
   "suiteLockRef": {
     "kind": "file",
     "uri": "suite_lock.json",
@@ -28,7 +28,7 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/das-standard.git",
       "pinType": "commit",
-      "pinValue": "17ea8d312284f548e78df4cf158363806bec48bf",
+      "pinValue": "81e93c8e01c2c20b6372405194abdf05a97a015f",
       "floating": false,
       "notes": "Exact public commit selected for Beta2."
     },
@@ -44,7 +44,7 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/dasops.git",
       "pinType": "commit",
-      "pinValue": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
+      "pinValue": "2d13235f79b32e920ad0bc3b6631922b8f0e5fd9",
       "floating": false,
       "notes": "Exact public commit selected for Beta2."
     },
@@ -52,7 +52,7 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/cadence-oss.git",
       "pinType": "commit",
-      "pinValue": "c40f7f1e05748e970b0b01246afe69b6d5ba900e",
+      "pinValue": "65afa25dc964afb7f91612d5f708411c6a6ac3d4",
       "floating": false,
       "notes": "Exact public commit selected for Beta2."
     }
