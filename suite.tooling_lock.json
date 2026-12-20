@@ -14,7 +14,7 @@
     "kind": "git",
     "uri": "https://github.com/AzzCraft/cadence-oss.git",
     "pinType": "commit",
-    "pinValue": "fcc9ba2ab8269bdc62fe173039cb569ff0914594",
+    "pinValue": "c40f7f1e05748e970b0b01246afe69b6d5ba900e",
     "floating": false,
     "notes": "Exact public commit selected for Beta2."
   },
