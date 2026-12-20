@@ -18,9 +18,9 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "17ea8d312284f548e78df4cf158363806bec48bf",
-    "dasops": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
-    "cadence-oss": "c40f7f1e05748e970b0b01246afe69b6d5ba900e",
+    "das-standard": "81e93c8e01c2c20b6372405194abdf05a97a015f",
+    "dasops": "2d13235f79b32e920ad0bc3b6631922b8f0e5fd9",
+    "cadence-oss": "65afa25dc964afb7f91612d5f708411c6a6ac3d4",
 }
 
 
@@ -187,9 +187,9 @@ class PublicReleaseTests(unittest.TestCase):
 
     def test_local_canonical_schemas_match_selected_standard(self) -> None:
         expected = {
-            "suite_lock.schema.json": "91361cd60ff526e0e002b9cf1e2505340ebcab2a5b1cae81f490d494a0cd34fa",
-            "suite_version_closure.schema.json": "7f5ecaf5c2e0883ee38e13c89133b86cc6ffb8082e11bd82e65fd31e0ea44d7f",
-            "tooling_lock.schema.json": "8352c45a4f0dc994ec9a83a197bfcac9da377e323832606bdf12540e4caf3f0f",
+            "suite_lock.schema.json": "aa2d31acecf9d0ce63554ddccc9048331e4da6d2a188ad529ef9bb63890bbf12",
+            "suite_version_closure.schema.json": "e11654743327cf70b3b402534ec7a90b28d2d777f25b6475a54d6aeeada49a2f",
+            "tooling_lock.schema.json": "107d19692923941e3f505d10c4b946d5e0683e318536ac7038682a1007e56aba",
         }
         for name, digest in expected.items():
             payload = (ROOT / "schemas" / "das-standard" / name).read_bytes()
@@ -426,6 +426,8 @@ class SyncBoundaryTests(unittest.TestCase):
                 repoToolingLock=dict(d["refs"]["standard"], pinValue="a" * 40 + "\n"))),
             ("suite_version_closure.json", lambda d: d["lockRefs"].update(
                 repoToolingLock=dict(d["refs"]["standard"], pinType="commit", pinValue="HEAD"))),
+            ("suite_version_closure.json", lambda d: d["lockRefs"].update(
+                repoToolingLock=dict(d["refs"]["standard"], pinType="tag", pinValue="latest"))),
             ("modules.yaml", lambda d: d["modules"][1].update(path=d["modules"][0]["path"])),
         ]
         for name, mutate in cases:
