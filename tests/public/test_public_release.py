@@ -18,9 +18,9 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "f3d0d8b472e5b922dc0806f58a7c53867ca0f094",
+    "das-standard": "33125e532b3f1af1af9a5dc11a80963545b3da2b",
     "dasops": "cc299829af33d4f6e4a01e67ba1a4b96c563cbe2",
-    "cadence-oss": "ee205a10c3f23625f138bdf169b7bc48795fdb6a",
+    "cadence-oss": "fcc9ba2ab8269bdc62fe173039cb569ff0914594",
 }
 
 
@@ -188,7 +188,7 @@ class PublicReleaseTests(unittest.TestCase):
     def test_local_canonical_schemas_match_selected_standard(self) -> None:
         expected = {
             "suite_lock.schema.json": "91361cd60ff526e0e002b9cf1e2505340ebcab2a5b1cae81f490d494a0cd34fa",
-            "suite_version_closure.schema.json": "160dc5cd80b4a9c8ceac8f5584054aadf04b4219a75c7eaecc47219bf2985d90",
+            "suite_version_closure.schema.json": "1a22493f0fb100749ee89a9fbcf93bda465276e7eaab2814378bf98cdb0e9e22",
             "tooling_lock.schema.json": "8352c45a4f0dc994ec9a83a197bfcac9da377e323832606bdf12540e4caf3f0f",
         }
         for name, digest in expected.items():
@@ -422,6 +422,8 @@ class SyncBoundaryTests(unittest.TestCase):
             ("profiles/oss.json", lambda d: d["modules"]["dasops"].update(required=False)),
             ("suite_version_closure.json", lambda d: d["closureProfiles"]["oss-only"].update(requiredModules=["missing-repo"])),
             ("suite_version_closure.json", lambda d: d.update(closureUpdatedAt="2026-99-99T25:99:99Z")),
+            ("suite_version_closure.json", lambda d: d["lockRefs"].update(
+                repoToolingLock=dict(d["refs"]["standard"], pinType="commit", pinValue="HEAD"))),
             ("modules.yaml", lambda d: d["modules"][1].update(path=d["modules"][0]["path"])),
         ]
         for name, mutate in cases:
