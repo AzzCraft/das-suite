@@ -14,7 +14,7 @@
         "kind": "git",
         "uri": "https://github.com/AzzCraft/das-standard.git",
         "pinType": "commit",
-        "pinValue": "f67b55b861f0df21a4282f71ad971991187767e1",
+        "pinValue": "697b2d2758875790a81cf9ce709b478580cf5d13",
         "floating": false,
         "notes": "Exact public commit selected for Beta2."
       },
