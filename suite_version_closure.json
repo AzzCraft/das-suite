@@ -6,7 +6,7 @@
   "suiteVersion": "1.2.2-beta.2",
   "factoryVersion": "1.2.2-beta.2",
   "verifyRuntimeVersion": "1.2.0-beta.2",
-  "closureUpdatedAt": "2026-12-20T11:25:16Z",
+  "closureUpdatedAt": "2026-12-21T15:07:47Z",
   "suiteLockRef": {
     "kind": "file",
     "uri": "suite_lock.json",
@@ -28,7 +28,7 @@
       "kind": "git",
       "uri": "https://github.com/AzzCraft/das-standard.git",
       "pinType": "commit",
-      "pinValue": "f67b55b861f0df21a4282f71ad971991187767e1",
+      "pinValue": "697b2d2758875790a81cf9ce709b478580cf5d13",
       "floating": false,
       "notes": "Exact public commit selected for Beta2."
     },
