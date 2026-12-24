@@ -568,6 +568,16 @@ def validate_closure_artifacts(suite_root: Path) -> list[str]:
                 "suite_version_closure.json and suite.tooling_lock.json must share standardManifestVersion"
             )
         refs = closure.get("refs", {})
+        # The pinned 1.5 schemas use $, which Python can match before a final
+        # newline. Optional refs have no module commit or VERSION cross-check.
+        if closure["standardManifestVersion"].startswith("1.5."):
+            pins = {**refs, **closure.get("lockRefs", {}),
+                    "standardSnapshotRef": tooling_lock.get("standardSnapshotRef", {})}
+            for i, mirror in enumerate(tooling_lock.get("mirrors", [])):
+                pins[f"mirrors[{i}].snapshotRef"] = mirror.get("snapshotRef", {})
+            for key, ref in pins.items():
+                if ref.get("pinType") in ("tag", "version", "digest") and ref["pinValue"].endswith("\n"):
+                    issues.append(f"{key}.pinValue must not end with a newline")
         if refs.get("suite") and tooling_lock.get("sourceOfTruth") and not _compare_ref_dicts(
             refs["suite"], tooling_lock["sourceOfTruth"]
         ):

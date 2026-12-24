@@ -18,9 +18,9 @@ from dassuite.core import Module, module_path
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = {"das-standard", "dasops", "cadence-oss"}
 SELECTED_PUBLIC_SOURCE_COMMITS = {
-    "das-standard": "697b2d2758875790a81cf9ce709b478580cf5d13",
-    "dasops": "2d13235f79b32e920ad0bc3b6631922b8f0e5fd9",
-    "cadence-oss": "77e99b622029e1863da4caa774ddbc3bd7a6d402",
+    "das-standard": "5eca58920d08cb5f27f37d9922e912a5ccd8bff0",
+    "dasops": "7d9dc0d1393e5b1b62c7ad13358e98446d6f1d0d",
+    "cadence-oss": "c3f62601118c756e9546eb8f0b5ef2662862db75",
 }
 
 
@@ -187,9 +187,9 @@ class PublicReleaseTests(unittest.TestCase):
 
     def test_local_canonical_schemas_match_selected_standard(self) -> None:
         expected = {
-            "suite_lock.schema.json": "aa2d31acecf9d0ce63554ddccc9048331e4da6d2a188ad529ef9bb63890bbf12",
-            "suite_version_closure.schema.json": "e11654743327cf70b3b402534ec7a90b28d2d777f25b6475a54d6aeeada49a2f",
-            "tooling_lock.schema.json": "107d19692923941e3f505d10c4b946d5e0683e318536ac7038682a1007e56aba",
+            "suite_lock.schema.json": "14a4d7f57162a927fc2fbbb421b13db3c374e171b0522ba2b0c5fdc7049c6b2d",
+            "suite_version_closure.schema.json": "4023a725eb616a91f5d98f7efa2fdbfc934cb87765aacc0011f15b7443b6f8c4",
+            "tooling_lock.schema.json": "a4538674a83878623a29c154ef53fff3f8273ec4010760a23426ff335101c3ab",
         }
         for name, digest in expected.items():
             payload = (ROOT / "schemas" / "das-standard" / name).read_bytes()
@@ -452,6 +452,21 @@ class SyncBoundaryTests(unittest.TestCase):
             path.write_text(text)
         self.assertFalse(self.sync()[0])
         self.assertFalse((self.root / "src").exists())
+
+    def test_optional_snapshot_pins_must_end_at_the_value(self):
+        path = self.root / "suite.tooling_lock.json"
+        tooling = json.loads(path.read_bytes())
+        for kind, pin, value in [("git", "tag", "v1.2.0-beta.1"), ("package", "version", "1.2.0b1"),
+                                 ("container_image", "digest", "sha256:" + "b" * 64)]:
+            with self.subTest(pin=pin):
+                ref = dict(kind=kind, uri="https://example.invalid/source", pinType=pin, pinValue=value)
+                tooling["standardSnapshotRef"] = ref
+                path.write_text(json.dumps(tooling))
+                self.assertEqual(validate_closure_artifacts(self.root), [])
+                ref["pinValue"] += "\n"
+                path.write_text(json.dumps(tooling))
+                issues = validate_closure_artifacts(self.root)
+                self.assertTrue(any("standardSnapshotRef.pinValue" in issue for issue in issues), issues)
 
     def test_existing_match_cannot_bypass_full_git_pin_policy(self):
         from dassuite.sync import _sync_locked_module
